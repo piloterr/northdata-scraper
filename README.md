@@ -373,7 +373,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `lei` | string |  |
 | `url` | string |  |
 | `name` | string |  |
-| `eu_id` | object |  |
+| `eu_id` | null |  |
 | `events[]` | object[] |  |
 | `events[].url` | string |  |
 | `events[].date` | string |  |
@@ -386,7 +386,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `status` | string |  |
 | `address` | object |  |
 | `address.city` | string |  |
-| `address.state` | object |  |
+| `address.state` | null |  |
 | `address.street` | string |  |
 | `address.country` | string |  |
 | `address.latitude` | number |  |
@@ -514,11 +514,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].location` | string |  |
 | `results[].position` | integer |  |
 | `pagination` | object |  |
-| `pagination.next` | object |  |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | object |  |
-| `pagination.total_results` | object |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
