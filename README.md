@@ -8,15 +8,15 @@
 
 The **Piloterr North Data Scraper API** lets you extract public data from North Data as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **North Data Company API** — North Data company profile: register, address, financials and history (1 credit).
+- **North Data Company API** — North Data company profile: register, address, financials and history (100 credits).
 - **North Data Search API** — Search North Data companies and people by name.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 1 | North Data company profile |
-| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 1 | Search North Data companies and people by name. Returns suggestion cards and pagination (1 credit). |
+| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 100 | North Data company profile |
+| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 100 | Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits). |
 
 ## Table of contents
 
@@ -47,9 +47,9 @@ pip install requests        # Python
 
 ## North Data Company API
 
-North Data company profile: register, address, financials and history (1 credit).
+North Data company profile: register, address, financials and history (100 credits).
 
-`GET | POST https://api.piloterr.com/v2/northdata/company` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/northdata/company` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -398,9 +398,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## North Data Search API
 
-Search North Data companies and people by name. Returns suggestion cards and pagination (1 credit).
+Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits).
 
-`GET | POST https://api.piloterr.com/v2/northdata/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/northdata/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -562,7 +562,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/northdata/company` **1**, `/v2/northdata/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/northdata/company` **100**, `/v2/northdata/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the North Data API return?
 
