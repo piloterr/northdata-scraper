@@ -8,15 +8,15 @@
 
 The **Piloterr North Data Scraper API** lets you extract public data from North Data as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **North Data Company API** — North Data company profile: register, address, financials and history (100 credits).
-- **North Data Search API** — Search North Data companies and people by name.
+- **North Data Company API** — North Data company API: profile by URL, ID or name with legal name, status, address, register, capital, industry codes, financials and history.
+- **North Data Search API** — Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 100 | North Data company profile |
-| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 100 | Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits). |
+| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 100 | North Data company API |
+| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 100 | Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter. Returns up to 15 suggestions on one page. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## North Data Company API
 
-North Data company profile: register, address, financials and history (100 credits).
+North Data company API: profile by URL, ID or name with legal name, status, address, register, capital, industry codes, financials and history.
 
 `GET | POST https://api.piloterr.com/v2/northdata/company` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -398,7 +398,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## North Data Search API
 
-Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits).
+Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter. Returns up to 15 suggestions on one page.
 
 `GET | POST https://api.piloterr.com/v2/northdata/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
