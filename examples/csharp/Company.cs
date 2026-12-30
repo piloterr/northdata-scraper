@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("Maison Boinaud");
+    "query=" + Uri.EscapeDataString("https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/northdata/company?" + query);
 var body = await response.Content.ReadAsStringAsync();

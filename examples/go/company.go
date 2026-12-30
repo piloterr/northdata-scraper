@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "Maison Boinaud")
+	params.Set("query", "https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/northdata/company?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

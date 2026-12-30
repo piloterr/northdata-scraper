@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php company.php
 
 $params = http_build_query([
-    'query' => 'Maison Boinaud',
+    'query' => 'https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/northdata/company?' . $params);

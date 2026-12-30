@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node company.mjs
 
 const params = new URLSearchParams({
-  "query": "Maison Boinaud",
+  "query": "https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/northdata/company?${params}`, {

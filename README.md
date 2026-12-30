@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="North Data Scraper API by Piloterr – scrape North Data data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=northdata-scraper"><img src="images/banner.png" alt="North Data Scraper API by Piloterr – scrape North Data data as JSON" width="100%"></a>
 </p>
 
 # North Data Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr North Data Scraper API** lets you extract public data from North Data as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **North Data Company API** — North Data company API: profile by URL, ID or name with legal name, status, address, register, capital, industry codes, financials and history.
-- **North Data Search API** — Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter.
+- **North Data Company API** — Read a North Data company profile by URL, ID or name: status, address, register, capital, industry codes, financials, contacts and history.
+- **North Data Search API** — Search North Data by name on northdata.fr, .com and .de, with an optional country filter, and get up to 15 suggestions with city and profile URL.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 100 | North Data company API |
-| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 100 | Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter. Returns up to 15 suggestions on one page. |
+| [North Data Company API](#north-data-company-api) | `/v2/northdata/company` | 100 | Read a North Data company profile by URL, ID or name |
+| [North Data Search API](#north-data-search-api) | `/v2/northdata/search` | 100 | Search North Data by name on northdata.fr, .com and .de, with an optional country filter, and get up to 15 suggestions with city and profile URL. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## North Data Company API
 
-North Data company API: profile by URL, ID or name with legal name, status, address, register, capital, industry codes, financials and history.
+Read a North Data company profile by URL, ID or name: status, address, register, capital, industry codes, financials, contacts and history.
 
 `GET | POST https://api.piloterr.com/v2/northdata/company` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,9 +55,9 @@ North Data company API: profile by URL, ID or name with legal name, status, addr
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Company name, North Data id, or a profile URL. |
-| `countries` | string | — | ISO alpha-2, used only when query is a name. Same form as search: FR or FR,DE. |
-| `domain` | string | — | fr (default), com or en, de. Ignored when query is a URL. |
+| `query` | string | ✅ | Profile URL on northdata.fr, .com or .de, numeric North Data ID of 10 digits or more, or company name. A name opens the first company suggestion. |
+| `countries` | string | — | Two-letter country codes, used only when query is a name. |
+| `domain` | string | — | North Data site used for a name or an ID: fr (default), com or en, de. Ignored when query is a URL. |
 
 ### Python example
 
@@ -70,7 +70,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/northdata/company",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "Maison Boinaud",
+        "query": "https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142",
     },
     timeout=120,
 )
@@ -122,7 +122,7 @@ type NorthDataCompany = {
     id?: string;
     name?: string;
     type?: string;
-    source?: unknown;
+    source?: string;
   }[];
   persons?: {
     url?: string;
@@ -176,7 +176,7 @@ type NorthDataCompany = {
 };
 
 const params = new URLSearchParams({
-  "query": "Maison Boinaud",
+  "query": "https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/northdata/company?${params}`, {
@@ -197,7 +197,7 @@ POST https://api.piloterr.com/v2/northdata/company
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "Maison Boinaud"}
+{"query": "https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142"}
 ```
 </details>
 
@@ -227,14 +227,14 @@ Example response from the API reference, abridged — real values depend on the 
   ],
   "extras": [
     {
-      "id": "phone",
-      "name": "Phone",
-      "value": "+44 07770442315"
-    },
-    {
       "id": "url",
       "name": "Website",
       "value": "https://www.rolls-royce.com"
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "value": "enquiries@rolls-royce.com"
     }
   ],
   "status": "active",
@@ -258,30 +258,24 @@ Example response from the API reference, abridged — real values depend on the 
   },
   "filings": [
     {
-      "id": "Siret 42218357400017",
-      "name": "Siret 42218357400017",
-      "type": "Siret",
-      "source": null
-    },
-    {
       "id": "X57JK1U580XATGR67572",
       "name": "X57JK1U580XATGR67572",
       "type": "Lei",
       "source": "Lei"
+    },
+    {
+      "id": "Siret 42218357400017",
+      "name": "Siret 42218357400017",
+      "type": "Siret",
+      "source": null
     }
   ],
   "persons": [
     {
       "url": "https://www.northdata.com/?id=6513855692",
-      "date": "2026-03-24",
+      "date": "2023-01-01",
       "category": 9,
-      "description": "Director Alex Martin"
-    },
-    {
-      "url": "https://www.northdata.com/?id=6513855692",
-      "date": "2023-08-04",
-      "category": 9,
-      "description": "Director Jordan Lee"
+      "description": "Director T. Erginbilgic"
     }
   ],
   "subject": "Aircraft and spacecraft repair and maintenance",
@@ -295,24 +289,24 @@ Example response from the API reference, abridged — real values depend on the 
   "company_id": "5854348650",
   "financials": [
     {
-      "id": "Capital",
+      "id": "Earnings",
       "date": "2025-12-31",
-      "name": "Base/share capital",
+      "name": "Earnings",
       "unit": "GBP",
-      "value": 326199301.6,
-      "display": "£326.2M"
+      "value": 5836,
+      "display": "£5,836.00"
     },
     {
-      "id": "BalanceTotal",
+      "id": "Revenue",
       "date": "2025-12-31",
-      "name": "Total assets",
+      "name": "Revenue",
       "unit": "GBP",
-      "value": 40308,
-      "display": "£40,308"
+      "value": 21207,
+      "display": "£21,207"
     }
   ],
   "legal_form": "plc",
-  "risk_level": "GREEN",
+  "risk_level": "YELLOW",
   "former_names": [
     {
       "date": "1977-12-31",
@@ -331,8 +325,8 @@ Example response from the API reference, abridged — real values depend on the 
       "25.62"
     ],
     "naics": [
-      "332313",
-      "332410"
+      "332410",
+      "332313"
     ],
     "uksic": [
       "25.30",
@@ -360,7 +354,7 @@ Example response from the API reference, abridged — real values depend on the 
       "register_id": "974230151"
     }
   ],
-  "last_update_time": "2026-10-27T17:03:32.364Z",
+  "last_update_time": "2026-12-28T17:15:05.799Z",
   "original_subject": "Aircraft and spacecraft repair and maintenance",
   "original_subject_language": "en"
 }
@@ -370,21 +364,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `lei` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `eu_id` | null |  |
-| `events[]` | object[] |  |
+| `lei` | string | Legal Entity Identifier, or null. |
+| `url` | string | Profile URL. |
+| `name` | string | Legal name. |
+| `eu_id` | null | European register identifier, or null. |
+| `events[]` | object[] | History entries with date, category, description and url. |
 | `events[].url` | string |  |
 | `events[].date` | string |  |
 | `events[].category` | integer |  |
 | `events[].description` | string |  |
-| `extras[]` | object[] |  |
+| `extras[]` | object[] | Published contact details, such as website and email. |
 | `extras[].id` | string |  |
 | `extras[].name` | string |  |
 | `extras[].value` | string |  |
-| `status` | string |  |
-| `address` | object |  |
+| `status` | string | Company status, such as active. |
+| `address` | object | street, postal_code, city, state, country, formatted, latitude, longitude. |
 | `address.city` | string |  |
 | `address.state` | null |  |
 | `address.street` | string |  |
@@ -393,12 +387,12 @@ Example response from the API reference, abridged — real values depend on the 
 | `address.formatted` | string |  |
 | `address.longitude` | number |  |
 | `address.postal_code` | string |  |
-| `capital` | object |  |
+| `capital` | object | Share capital with value, display, unit and date. |
 | `capital.id` | string |  |
 
 ## North Data Search API
 
-Search North Data companies and people by name on northdata.fr, .com and .de, with an optional country filter. Returns up to 15 suggestions on one page.
+Search North Data by name on northdata.fr, .com and .de, with an optional country filter, and get up to 15 suggestions with city and profile URL.
 
 `GET | POST https://api.piloterr.com/v2/northdata/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -406,10 +400,10 @@ Search North Data companies and people by name on northdata.fr, .com and .de, wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Company or person name, or a North Data suggest URL. |
-| `countries` | string | — | ISO alpha-2 codes, separated by comma, pipe or space (FR or FR,DE). Empty searches every country. A URL that already has countries wins. |
-| `domain` | string | — | Host of a name: fr (default), com or en, de. Ignored when query is a URL. |
-| `page` | number | — | Only 1. Below 1 returns 400. Above 1 returns 404. At most 15 rows. |
+| `query` | string | ✅ | Company or person name, or a North Data suggest.json URL. A profile URL is rejected: use North Data Company for it. |
+| `countries` | string | — | Two-letter country codes separated by comma, pipe or space. Empty searches every country. A URL that already has countries wins. |
+| `domain` | string | — | North Data site used for a name: fr (default), com or en, de. Ignored when query is a URL. |
+| `page` | number | — | There is a single page of at most 15 rows. Below 1 returns 400, above 1 returns 404. |
 
 ### Python example
 
@@ -486,11 +480,18 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.northdata.fr/Maison%20Boinaud%20SAS,%20Angeac-Champagne/Siren%20907120216",
-      "name": "Maison Boinaud SAS",
+      "url": "https://www.northdata.fr/Bernardini%20et%20Fils%20SAS,%20Ajaccio/Siren%20381354893",
+      "name": "BMW",
       "type": "company",
-      "location": "Angeac-Champagne",
+      "location": "Ajaccio",
       "position": 1
+    },
+    {
+      "url": "https://www.northdata.fr/Edenauto%20Premium%20Beziers%20SAS,%20B%C3%A9ziers/Siren%20301920419",
+      "name": "BMW",
+      "type": "company",
+      "location": "Béziers",
+      "position": 2
     }
   ],
   "pagination": {
@@ -507,13 +508,13 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Suggestions, each with position, name, type, location and profile url. |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].type` | string |  |
 | `results[].location` | string |  |
 | `results[].position` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. Totals and next are null. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -547,7 +548,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — North Data plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — North Data plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -563,7 +564,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/northdata/company` **100**, `/v2/northdata/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/northdata/company` **100**, `/v2/northdata/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper) for plans.
 
 ### What data does the North Data API return?
 
@@ -610,20 +611,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=northdata-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=northdata-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=northdata-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>North Data is a trademark of its respective owner. This repository is not affiliated with or endorsed by North Data. Examples are released under the MIT license.</sub>

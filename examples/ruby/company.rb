@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/northdata/company")
-uri.query = URI.encode_www_form('query' => 'Maison Boinaud')
+uri.query = URI.encode_www_form('query' => 'https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

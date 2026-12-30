@@ -14,7 +14,7 @@ public class CompanyExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("Maison Boinaud");
+        String query = "query=" + enc("https://www.northdata.com/Rolls-Royce%20plc,%20London/Companies%20House%2001003142");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/northdata/company?" + query))
